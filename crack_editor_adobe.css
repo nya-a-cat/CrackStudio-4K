@@ -1,0 +1,493 @@
+/* ============================================================================
+ * Adobe CC Dark Graphite Workstation UI/UX Stylesheet (Crack Editor 4K)
+ * Palette: #383838 Chrome | #454545 Raised | #2C2C2C Recessed | #232323 Border
+ *          #282828 Pasteboard | #2680EB Adobe Cobalt | #FF9A00 App Badge
+ * ============================================================================ */
+:root {
+  --ad-chrome: #383838;
+  --ad-chrome-hi: #424242;
+  --ad-chrome-hover: #4c4c4c;
+  --ad-chrome-press: #262626;
+  --ad-well: #2b2b2b;
+  --ad-input: #2a2a2a;
+  --ad-pasteboard: #282828;
+  --ad-border: #232323;
+  --ad-border-soft: #4e4e4e;
+  --ad-text: #d8d8d8;
+  --ad-text-bright: #f2f2f2;
+  --ad-muted: #989898;
+  --ad-cobalt: #2680eb;
+  --ad-cobalt-hi: #378ef0;
+  --ad-amber: #ff9a00;
+  --ad-red: #ff3b3b;
+  --ad-blue: #4683ff;
+}
+
+* { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: var(--ad-pasteboard); color: var(--ad-text);
+  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;
+  font-size: 12px; overflow: hidden;
+}
+i[data-ico] { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ico { display: block; flex-shrink: 0; }
+.spin { animation: ad-spin 0.9s linear infinite; color: var(--ad-cobalt-hi); }
+@keyframes ad-spin { to { transform: rotate(360deg); } }
+
+/* Workstation Shell */
+.ad-app { display: flex; flex-direction: column; width: 100vw; height: 100vh; }
+
+/* ---- 1. Top Application Menu Bar (26px) ---- */
+.ad-menubar {
+  height: 27px; background: #323232; border-bottom: 1px solid var(--ad-border);
+  display: flex; align-items: center; padding: 0 6px; gap: 2px; flex-shrink: 0;
+  position: relative; z-index: 40;
+}
+.ad-badge-logo {
+  width: 20px; height: 20px; border-radius: 3px; margin-right: 6px;
+  background: #2b1400; border: 1.5px solid var(--ad-amber);
+  color: var(--ad-amber); font-weight: 800; font-size: 11px; letter-spacing: -0.5px;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.ad-menu-item { position: relative; }
+.ad-menu-btn {
+  background: transparent; border: none; color: var(--ad-text);
+  height: 22px; padding: 0 8px; border-radius: 2px; cursor: pointer;
+  font-size: 11.5px; font-family: inherit;
+}
+.ad-menu-btn:hover, .ad-menu-item.open > .ad-menu-btn {
+  background: var(--ad-chrome-hover); color: #fff;
+}
+.ad-dropdown {
+  display: none; position: absolute; top: 24px; left: 0; min-width: 228px;
+  background: #333333; border: 1px solid #1e1e1e; border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.62), inset 0 1px 0 rgba(255,255,255,0.06);
+  padding: 4px 0; z-index: 80;
+}
+.ad-menu-item.open > .ad-dropdown { display: block; }
+.ad-dd-item {
+  width: 100%; background: transparent; border: none; color: var(--ad-text);
+  padding: 5px 12px; font-size: 12px; font-family: inherit; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left;
+}
+.ad-dd-item:hover { background: var(--ad-cobalt); color: #fff; }
+.ad-dd-item .dd-l { display: inline-flex; align-items: center; gap: 8px; }
+.ad-dd-item .dd-k { font-size: 11px; color: var(--ad-muted); font-family: Consolas, monospace; }
+.ad-dd-item:hover .dd-k { color: rgba(255,255,255,0.85); }
+.ad-dd-sep { height: 1px; background: #262626; margin: 4px 0; border-bottom: 1px solid #444; }
+
+.ad-spacer { flex: 1; }
+.ad-menubar-right { display: flex; align-items: center; gap: 5px; }
+.ad-pill-btn {
+  height: 21px; padding: 0 8px; border-radius: 2px; font-size: 11.5px; font-family: inherit;
+  background: #424242; border: 1px solid #252525; color: var(--ad-text-bright);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+}
+.ad-pill-btn:hover { background: #505050; color: #fff; }
+.ad-pill-btn.cobalt { background: var(--ad-cobalt); border-color: #1a5fb4; color: #fff; font-weight: 600; }
+.ad-pill-btn.cobalt:hover { background: var(--ad-cobalt-hi); }
+.ad-pill-btn.active-sync {
+  background: #1f5c3a; border-color: #2ea05f; color: #d1fae5; font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16);
+}
+.ad-pill-btn.active-sync:hover { background: #267047; color: #fff; }
+
+/* ---- 2. Contextual Control / Options Bar (32px) ---- */
+.ad-optbar {
+  min-height: 32px; background: var(--ad-chrome); border-bottom: 1px solid var(--ad-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 3px 8px; flex-shrink: 0;
+  font-size: 11.5px;
+}
+.ad-opt-tooltag {
+  display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #fff;
+  padding: 2px 7px; background: var(--ad-well); border: 1px solid var(--ad-border); border-radius: 2px;
+}
+.ad-opt-sep { width: 1px; height: 18px; background: #262626; border-right: 1px solid #484848; }
+.ad-opt-group { display: inline-flex; align-items: center; gap: 6px; }
+.ad-opt-label { color: var(--ad-muted); font-size: 11.5px; white-space: nowrap; }
+.ad-num {
+  background: var(--ad-input); border: 1px solid #222; border-bottom-color: #4d4d4d;
+  color: #efefef; border-radius: 2px; padding: 2px 5px; width: 48px; text-align: right;
+  font-family: Consolas, monospace; font-size: 11.5px;
+}
+.ad-range {
+  width: 82px; height: 4px; accent-color: var(--ad-cobalt); cursor: pointer; margin: 0;
+}
+.ad-seg {
+  display: inline-flex; background: var(--ad-well); border: 1px solid var(--ad-border); border-radius: 2px; overflow: hidden;
+}
+.ad-seg button {
+  background: transparent; border: none; color: var(--ad-muted); padding: 2px 7px;
+  font-size: 11px; cursor: pointer; font-family: inherit;
+}
+.ad-seg button:hover { color: #fff; background: #3e3e3e; }
+.ad-seg button.active { background: #545454; color: #fff; font-weight: 600; box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); }
+
+.ad-flat-btn {
+  height: 22px; padding: 0 7px; border-radius: 2px; font-size: 11.5px; font-family: inherit;
+  background: #424242; border: 1px solid #262626; color: var(--ad-text);
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+}
+.ad-flat-btn:hover { background: #505050; color: #fff; }
+.ad-flat-btn:disabled { opacity: 0.38; cursor: not-allowed; }
+.ad-flat-btn.cobalt { background: var(--ad-cobalt); border-color: #195eb0; color: #fff; }
+.ad-flat-btn.cobalt:hover { background: var(--ad-cobalt-hi); }
+
+/* ---- 3. Middle Workstation Body ---- */
+.ad-body { display: flex; flex: 1; min-height: 0; position: relative; }
+
+/* Left Adobe Tools Dock (Double-Column 66px / Single-Column 36px) */
+.ad-tools-dock {
+  width: 64px; background: var(--ad-chrome); border-right: 1px solid var(--ad-border);
+  display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
+  box-shadow: inset -1px 0 0 rgba(255,255,255,0.03);
+}
+.ad-tools-dock.slim { width: 36px; }
+.ad-dock-grip {
+  width: 100%; height: 18px; background: #2f2f2f; border-bottom: 1px solid var(--ad-border);
+  display: flex; align-items: center; justify-content: flex-start; padding: 0 5px;
+}
+.ad-grip-btn {
+  background: transparent; border: none; color: var(--ad-muted); cursor: pointer;
+  padding: 0; width: 16px; height: 14px; display: inline-flex; align-items: center; justify-content: center;
+}
+.ad-grip-btn:hover { color: #fff; }
+
+.ad-tools-grid {
+  width: 100%; padding: 6px 4px; display: grid; grid-template-columns: 1fr 1fr; gap: 3px;
+}
+.ad-tools-dock.slim .ad-tools-grid { grid-template-columns: 1fr; padding: 6px 4px; }
+
+.ad-tool-btn {
+  position: relative; width: 26px; height: 26px; margin: 0 auto;
+  background: transparent; border: 1px solid transparent; border-radius: 2px;
+  color: #cfcfcf; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.ad-tool-btn:hover { background: #464646; border-color: #555; color: #fff; }
+.ad-tool-btn.active {
+  background: var(--ad-chrome-press); border-color: #1c1c1c;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.65), 0 1px 0 rgba(255,255,255,0.07);
+  color: #fff;
+}
+/* Tiny Adobe corner indicator triangle (signifies double-click options!) */
+.ad-tool-btn.has-opt::after {
+  content: ""; position: absolute; right: 2px; bottom: 2px;
+  border-left: 4px solid transparent; border-bottom: 4px solid #8c8c8c;
+}
+.ad-tool-btn.active.has-opt::after { border-bottom-color: var(--ad-cobalt-hi); }
+
+.ad-tools-sep { width: 76%; height: 1px; background: #262626; border-bottom: 1px solid #484848; margin: 4px 0; }
+
+/* Iconic Adobe Red/Blue Foreground-Background Swatch */
+.ad-swatch-box {
+  position: relative; width: 38px; height: 36px; margin: 6px auto 4px;
+}
+.ad-tools-dock.slim .ad-swatch-box { width: 28px; height: 28px; }
+.ad-sw {
+  position: absolute; width: 22px; height: 22px; border: 1.5px solid #1e1e1e;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4); cursor: pointer; border-radius: 1px;
+}
+.ad-tools-dock.slim .ad-sw { width: 17px; height: 17px; }
+.ad-sw-fg { left: 2px; top: 2px; background: #ff1e1e; z-index: 2; }
+.ad-sw-bg { right: 2px; bottom: 2px; background: #2659ff; z-index: 1; }
+.ad-sw-swap {
+  position: absolute; right: 1px; top: 0; width: 13px; height: 13px;
+  background: transparent; border: none; color: #b5b5b5; cursor: pointer; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ad-sw-swap:hover { color: #fff; }
+.ad-tools-dock.slim .ad-sw-swap { display: none; }
+
+.ad-dock-mini-row {
+  display: flex; gap: 3px; justify-content: center; padding: 4px 2px; flex-wrap: wrap;
+}
+
+/* ---- 4. Center Document Area (Tab Bar + Rulers + 4K Canvas + Status Bar) ---- */
+.ad-center { flex: 1; min-width: 0; display: flex; flex-direction: column; background: var(--ad-pasteboard); }
+
+/* ---- 2.5 Adobe PS-Style Multi-Document Tab Bar (#docTabBar) ---- */
+.ad-doctabs {
+  height: 27px; background: #262626; border-bottom: 1px solid var(--ad-border);
+  display: flex; align-items: stretch; justify-content: space-between;
+  padding: 0 6px 0 4px; gap: 6px; flex-shrink: 0;
+}
+.ad-doctabs-scroll {
+  display: flex; align-items: flex-end; gap: 2px; overflow-x: auto; overflow-y: hidden;
+  flex: 1; min-width: 0; scrollbar-width: thin;
+}
+.ad-doctabs-scroll::-webkit-scrollbar { height: 4px; }
+.ad-doctab {
+  height: 24px; background: #303030; border: 1px solid #1f1f1f;
+  border-bottom: none; border-radius: 3px 3px 0 0; padding: 0 7px 0 9px;
+  color: #a8a8a8; font-size: 11.5px; display: inline-flex; align-items: center; gap: 6px;
+  cursor: pointer; flex-shrink: 0; max-width: 240px; transition: background 0.1s, color 0.1s;
+}
+.ad-doctab:hover { background: #3b3b3b; color: #ececec; }
+.ad-doctab.active {
+  background: var(--ad-chrome); color: #ffffff; font-weight: 600;
+  border-top: 2px solid var(--ad-cobalt-hi);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.ad-doctab-idx {
+  font-family: Consolas, monospace; font-size: 10px; color: #7e7e7e;
+  background: #232323; border-radius: 2px; padding: 0 4px; line-height: 14px;
+}
+.ad-doctab.active .ad-doctab-idx { color: #93c5fd; background: #263449; }
+.ad-doctab-title {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 148px;
+}
+.ad-doctab-prob {
+  font-family: Consolas, monospace; font-size: 9.5px; font-weight: 700;
+  color: #93c5fd; background: rgba(38, 128, 235, 0.22); border: 1px solid rgba(56, 189, 248, 0.42);
+  border-radius: 2px; padding: 0 3.5px; line-height: 13px; flex-shrink: 0;
+}
+.ad-doctab .dirty-dot { color: var(--ad-amber); font-weight: 800; display: none; font-size: 13px; line-height: 1; }
+.ad-doctab.dirty .dirty-dot { display: inline; }
+.ad-doctab-close {
+  width: 15px; height: 15px; border: none; border-radius: 2px; background: transparent;
+  color: #8b8b8b; font-size: 13px; line-height: 1; padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.ad-doctab-close:hover { background: #5a2a2a; color: #ff8a8a; }
+
+.ad-doctabs-actions {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; padding-bottom: 1px;
+}
+.ad-doctab-add {
+  height: 20px; padding: 0 7px; border-radius: 2px; font-size: 11px; font-family: inherit;
+  background: #363636; border: 1px solid #202020; color: #d4d4d4;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+}
+.ad-doctab-add:hover { background: #484848; color: #fff; border-color: #565656; }
+.ad-doctab-meta {
+  font-size: 11px; color: #8c8c8c; font-family: Consolas, "Segoe UI", monospace;
+  padding: 0 4px; white-space: nowrap;
+}
+
+.ad-canvas-frame {
+  flex: 1; min-height: 0; display: grid;
+  grid-template-columns: 18px 1fr; grid-template-rows: 18px 1fr;
+  position: relative; overflow: hidden;
+}
+.ad-canvas-frame.no-rulers { grid-template-columns: 0 1fr; grid-template-rows: 0 1fr; }
+.ad-ruler-corner {
+  background: #323232; border-right: 1px solid #202020; border-bottom: 1px solid #202020;
+}
+.ad-ruler-top {
+  background: #323232; border-bottom: 1px solid #202020; display: block; width: 100%; height: 18px;
+}
+.ad-ruler-left {
+  background: #323232; border-right: 1px solid #202020; display: block; width: 18px; height: 100%;
+}
+.ad-canvas-frame.no-rulers .ad-ruler-corner,
+.ad-canvas-frame.no-rulers .ad-ruler-top,
+.ad-canvas-frame.no-rulers .ad-ruler-left { display: none; }
+
+.viewport-wrap {
+  position: relative; overflow: hidden; background: var(--ad-pasteboard); min-width: 0; min-height: 0;
+}
+#viewCanvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+
+.ad-statusbar {
+  height: 22px; background: #323232; border-top: 1px solid var(--ad-border);
+  display: flex; align-items: center; padding: 0 8px; gap: 12px;
+  font-size: 11px; color: #b8b8b8; flex-shrink: 0; font-family: Consolas, "Segoe UI", monospace;
+}
+.ad-status-pill {
+  background: #282828; border: 1px solid #202020; border-radius: 2px;
+  padding: 0 6px; height: 16px; display: inline-flex; align-items: center; color: #e2e2e2;
+}
+.ad-status-r { color: #ff5c5c; font-weight: 700; }
+.ad-status-b { color: #5b97ff; font-weight: 700; }
+.ad-status-hint { color: #9c9c9c; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---- 5. Right Collapsible Adobe Dock Panels (248px / Slim 32px) ---- */
+.ad-right-dock {
+  width: 248px; background: var(--ad-chrome); border-left: 1px solid var(--ad-border);
+  display: flex; flex-direction: column; flex-shrink: 0; overflow-y: auto;
+}
+.ad-right-dock.collapsed { width: 32px; overflow: hidden; }
+.ad-right-dock.collapsed .ad-panel-full { display: none; }
+.ad-right-dock:not(.collapsed) .ad-panel-rail { display: none; }
+.ad-panel-rail {
+  display: flex; flex-direction: column; align-items: center; padding: 6px 0; gap: 4px;
+}
+
+.ad-panel { border-bottom: 1px solid var(--ad-border); }
+.ad-panel-hdr {
+  height: 24px; background: #2e2e2e; border-bottom: 1px solid var(--ad-border);
+  display: flex; align-items: center; justify-content: space-between; padding: 0 8px;
+  cursor: pointer;
+}
+.ad-panel-tab {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600;
+  color: #e4e4e4; background: var(--ad-chrome); height: 21px; padding: 0 8px;
+  margin-top: 3px; border: 1px solid var(--ad-border); border-bottom: none; border-radius: 2px 2px 0 0;
+}
+.ad-panel-body { padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.ad-panel.folded .ad-panel-body { display: none; }
+
+/* Live Navigator Mini-Map */
+.ad-nav-box {
+  background: #232323; border: 1px solid #1b1b1b; padding: 3px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+#navCanvas { display: block; width: 100%; height: auto; max-height: 148px; }
+.ad-roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.roi-btn {
+  background: #303030; border: 1px solid #242424; border-radius: 2px;
+  color: var(--ad-text); padding: 3px 6px; font-size: 11px; cursor: pointer; text-align: left;
+  display: inline-flex; align-items: center; gap: 5px; font-family: inherit;
+}
+.roi-btn:hover { background: #464646; color: #fff; border-color: #555; }
+.roi-idx {
+  width: 14px; height: 14px; border-radius: 2px; font-size: 10px; font-weight: 700;
+  background: #232323; color: var(--ad-cobalt-hi); display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* Properties Controls */
+.ad-prop-row { display: flex; flex-direction: column; gap: 3px; }
+.ad-prop-head { display: flex; justify-content: space-between; font-size: 11px; color: #c4c4c4; }
+.ad-prop-head span:last-child { font-family: Consolas, monospace; color: #ececec; }
+.ad-prop-row input[type="range"] { width: 100%; height: 4px; accent-color: var(--ad-cobalt); margin: 0; }
+.ad-chk-line { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: #c8c8c8; }
+
+/* Adobe Layers Mini-Panel */
+.ad-layer-list { display: flex; flex-direction: column; border: 1px solid #242424; background: #2c2c2c; }
+.ad-layer-row {
+  display: flex; align-items: center; gap: 6px; padding: 5px 6px;
+  border-bottom: 1px solid #242424; font-size: 11.5px; color: var(--ad-text);
+}
+.ad-layer-row:last-child { border-bottom: none; }
+.ad-layer-row.sel { background: #414954; color: #fff; }
+.ad-eye-btn {
+  width: 20px; height: 20px; background: #262626; border: 1px solid #1e1e1e; border-radius: 2px;
+  color: #ccc; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+}
+.ad-eye-btn:hover { color: #fff; background: #3c3c3c; }
+.ad-eye-btn.off { color: #5c5c5c; }
+.ad-layer-dot { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.ad-layer-cnt { margin-left: auto; font-family: Consolas, monospace; font-size: 11px; color: var(--ad-muted); }
+
+/* History Panel */
+.ad-hist-list {
+  max-height: 92px; overflow-y: auto; background: #2b2b2b; border: 1px solid #222;
+  display: flex; flex-direction: column;
+}
+.ad-hist-item {
+  padding: 3px 7px; font-size: 11px; color: #b8b8b8; border-bottom: 1px solid #242424;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ad-hist-item.cur { background: #3f4b5c; color: #fff; font-weight: 600; }
+
+/* ---- 6. Iconic Adobe Floating Draggable Options Modal (Double-Click Tool!) ---- */
+.ad-modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.38); z-index: 95; display: none;
+}
+.ad-modal-backdrop.open { display: block; }
+.ad-modal {
+  position: fixed; top: 110px; left: 50%; transform: translateX(-50%);
+  width: 390px; background: #383838; border: 1px solid #1c1c1c; border-radius: 4px;
+  box-shadow: 0 18px 46px rgba(0,0,0,0.72), inset 0 1px 0 rgba(255,255,255,0.08);
+  z-index: 100; display: none; flex-direction: column;
+}
+.ad-modal.open { display: flex; }
+.ad-modal-title {
+  height: 28px; background: #464646; border-bottom: 1px solid #222;
+  padding: 0 10px; display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; font-weight: 600; color: #f0f0f0; cursor: move; border-radius: 3px 3px 0 0;
+}
+.ad-modal-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.ad-modal-sec {
+  border-top: 1px solid #484848; padding-top: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.ad-modal-sec-title { font-size: 11.5px; color: #b5b5b5; font-weight: 600; }
+.ad-modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; align-items: center; }
+.ad-modal-foot {
+  padding: 10px 16px; background: #323232; border-top: 1px solid #242424;
+  display: flex; justify-content: flex-end; gap: 8px; border-radius: 0 0 3px 3px;
+}
+.ad-dlg-btn {
+  min-width: 72px; height: 25px; border-radius: 3px; font-size: 12px; font-family: inherit;
+  background: #484848; border: 1px solid #262626; color: #ececec; cursor: pointer;
+}
+.ad-dlg-btn:hover { background: #565656; color: #fff; }
+.ad-dlg-btn.ok { background: var(--ad-cobalt); border-color: #195eb0; color: #fff; font-weight: 600; }
+.ad-dlg-btn.ok:hover { background: var(--ad-cobalt-hi); }
+
+/* Toast & Loading */
+.toast {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+  background: rgba(38, 128, 235, 0.94); color: #fff; padding: 5px 14px;
+  border-radius: 3px; font-size: 12px; font-weight: 600; pointer-events: none;
+  opacity: 0; transition: opacity .18s; box-shadow: 0 6px 20px rgba(0,0,0,0.5); z-index: 70;
+}
+.toast.show { opacity: 1; }
+.loading-mask {
+  position: absolute; inset: 0; background: rgba(34, 34, 34, 0.9);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  z-index: 60; color: #e2e2e2; font-size: 13px;
+}
+.loading-mask.hidden { display: none; }
+input[type="file"] { display: none; }
+
+/* Subtle Adobe dark scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #2c2c2c; }
+::-webkit-scrollbar-thumb { background: #505050; border-radius: 4px; border: 2px solid #2c2c2c; }
+::-webkit-scrollbar-thumb:hover { background: #646464; }
+
+/* Traditional CV Post-Processing Panel & Controls */
+.ad-select {
+  height: 22px; background: var(--ad-input); border: 1px solid #202020; border-radius: 2px;
+  color: #efefef; font-size: 11.5px; font-family: inherit; padding: 0 6px; outline: none; cursor: pointer;
+}
+.ad-select:focus { border-color: var(--ad-cobalt-hi); }
+.ad-cv-desc {
+  font-size: 10.5px; color: #a7b4c8; background: #292d34; border: 1px solid #353c48;
+  border-radius: 2px; padding: 5px 7px; line-height: 1.45;
+}
+.ad-cv-presets {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+}
+.ad-cv-preset-btn {
+  height: 21px; background: #333; border: 1px solid #232323; border-radius: 2px;
+  color: #d6d6d6; font-size: 11px; font-family: inherit; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.ad-cv-preset-btn:hover { background: #464646; color: #fff; border-color: #555; }
+.ad-cv-preset-btn.active { background: #244875; border-color: var(--ad-cobalt-hi); color: #fff; font-weight: 600; }
+.ad-cv-status {
+  font-family: Consolas, "Segoe UI", monospace; font-size: 10.5px; color: #93c5fd;
+  background: #242930; border: 1px solid #323c4a; border-radius: 2px;
+  padding: 4px 6px; line-height: 1.4; word-break: break-all;
+}
+.ad-cv-checks {
+  display: flex; flex-direction: column; gap: 4px; padding-top: 2px;
+}
+.ad-cv-checks label {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #d0d0d0; cursor: pointer;
+}
+.ad-cv-checks input[type="checkbox"] { accent-color: var(--ad-cobalt); margin: 0; }
+.ad-flat-btn.amber { background: #8a5600; border-color: #633d00; color: #fff3d6; font-weight: 600; }
+.ad-flat-btn.amber:hover { background: #a86a00; color: #fff; }
+.ad-flat-btn.emerald { background: #1e603d; border-color: #14442a; color: #e2fbe8; font-weight: 600; }
+.ad-flat-btn.emerald:hover { background: #26784c; color: #fff; }
+.ad-text-input {
+  flex: 1; height: 24px; background: var(--ad-input); border: 1px solid #202020; border-radius: 2px;
+  color: #f0f0f0; font-size: 12px; font-family: Consolas, "Microsoft YaHei", monospace; padding: 0 7px; outline: none;
+}
+.ad-text-input:focus { border-color: var(--ad-cobalt-hi); }
+.ad-exp-grid { display: flex; flex-direction: column; gap: 5px; }
+.ad-exp-grid code { color: #93c5fd; font-size: 10.5px; }
+.ad-exp-doclist {
+  display: flex; flex-wrap: wrap; gap: 5px; max-height: 92px; overflow-y: auto;
+  background: #2b2b2b; border: 1px solid #222; border-radius: 2px; padding: 6px;
+}
+.ad-exp-docchip {
+  display: inline-flex; align-items: center; gap: 5px; background: #383838; border: 1px solid #4c4c4c;
+  border-radius: 2px; padding: 2px 7px; font-size: 11px; color: #e6e6e6; cursor: pointer;
+}
+.ad-exp-docchip input { accent-color: var(--ad-cobalt); margin: 0; }

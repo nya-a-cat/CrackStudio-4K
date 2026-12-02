@@ -1,0 +1,37 @@
+# Virtualenv & Python caches
+.venv/
+__pycache__/
+*.pyc
+
+# Large binaries, datasets, pretrained weights & generated preload bundles
+*.zip
+*.pt
+*.pth
+*.npy
+*.xcf
+hr_preload_bundle.js
+gpu_*.txt
+
+# Generated preview/result outputs (local weights in kaggle_out_v5/ remain safe on disk)
+kaggle_kernel_*/
+kaggle_out_*/
+scaling_exp/
+audit_tiles/
+colab_results/
+cycles_preview/
+hr_cycles_results/
+hr_inspect/
+hr_synth_preview/
+sim2real_bundle/
+sim2real_results/
+unlabeled_samples/
+user_results/
+v3_results/
+v4_results/
+zt_results/
+exp_4models/
+workbench_5_images/
+*.jpg
+*.png
+!assets/*.png
+!weights/best_1px_v5.pt

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cr — 4032×3024 多标签页裂纹精修工作台 (Adobe CC Multi-Project Studio)</title>
+<link rel="stylesheet" href="crack_editor_adobe.css" />
+</head>
+<body>
+<div class="ad-app">
+  <!-- 1. Top Application Menu Bar -->
+  <header class="ad-menubar" id="adMenubar">
+    <div class="ad-badge-logo" title="Crack Refine Multi-Project Studio 4K">Cr</div>
+
+    <div class="ad-menu-item" data-menu="file">
+      <button class="ad-menu-btn">文件(F)</button>
+      <div class="ad-dropdown">
+        <button class="ad-dd-item" data-act="open-img"><span class="dd-l"><i data-ico="image-plus"></i>打开原图 / 工程图 (支持多选)...</span><span class="dd-k">Ctrl+O</span></button>
+        <button class="ad-dd-item" data-act="open-folder"><span class="dd-l"><i data-ico="folder-open"></i>打开文件夹批量导入...</span><span class="dd-k">Ctrl+Shift+O</span></button>
+        <button class="ad-dd-item" data-act="open-vis"><span class="dd-l"><i data-ico="image-plus"></i>导入普通红蓝标注图...</span><span class="dd-k"></span></button>
+        <button class="ad-dd-item" data-act="open-mask"><span class="dd-l"><i data-ico="layers-2"></i>加载 Mask / LabelMe JSON...</span><span class="dd-k"></span></button>
+        <button class="ad-dd-item" data-act="open-prob"><span class="dd-l"><i data-ico="activity"></i>加载概率图 (.npy / .png)...</span><span class="dd-k"></span></button>
+        <div class="ad-dd-sep"></div>
+        <button class="ad-dd-item" data-act="save-xcf"><span class="dd-l"><i data-ico="layers"></i>导出当前 GIMP 双图层 XCF...</span><span class="dd-k">Ctrl+Shift+X</span></button>
+        <button class="ad-dd-item" data-act="save-vis"><span class="dd-l"><i data-ico="save"></i>保存当前工程标注图 PNG...</span><span class="dd-k">Ctrl+S</span></button>
+        <button class="ad-dd-item" data-act="save-mask"><span class="dd-l"><i data-ico="contrast"></i>导出当前无损二值 Mask PNG...</span><span class="dd-k"></span></button>
+        <button class="ad-dd-item" data-act="save-json"><span class="dd-l"><i data-ico="file-json"></i>导出当前抽稀 LabelMe JSON...</span><span class="dd-k"></span></button>
+        <div class="ad-dd-sep"></div>
+        <button class="ad-dd-item" data-act="batch-save-vis"><span class="dd-l"><i data-ico="save"></i>批量导出全部工程 PNG...</span><span class="dd-k">Ctrl+Alt+S</span></button>
+        <button class="ad-dd-item" data-act="batch-save-xcf"><span class="dd-l"><i data-ico="layers"></i>批量导出全部双图层 XCF...</span><span class="dd-k">Ctrl+Alt+X</span></button>
+        <button class="ad-dd-item" data-act="export-report-bundle"><span class="dd-l"><i data-ico="folder-open"></i>导出完整汇报交付文件夹 (XCF+预览+Mask+JSON+总览)...</span><span class="dd-k">Ctrl+Shift+E</span></button>
+      </div>
+    </div>
+
+    <div class="ad-menu-item" data-menu="edit">
+      <button class="ad-menu-btn">编辑(E)</button>
+      <div class="ad-dropdown">
+        <button class="ad-dd-item" data-act="undo"><span class="dd-l"><i data-ico="undo-2"></i>撤销</span><span class="dd-k">Ctrl+Z</span></button>
+        <button class="ad-dd-item" data-act="redo"><span class="dd-l"><i data-ico="redo-2"></i>重做</span><span class="dd-k">Ctrl+Y</span></button>
+        <div class="ad-dd-sep"></div>
+        <button class="ad-dd-item" data-act="clean-noise"><span class="dd-l"><i data-ico="sparkles"></i>一键清理孤立小噪点</span><span class="dd-k"></span></button>
+        <button class="ad-dd-item" data-act="fill-holes"><span class="dd-l"><i data-ico="circle-dot"></i>一键填充微尘小孔</span><span class="dd-k"></span></button>
+        <div class="ad-dd-sep"></div>
+        <button class="ad-dd-item" data-act="open-options"><span class="dd-l"><i data-ico="settings-2"></i>工具与画布选项...</span><span class="dd-k">双击工具</span></button>
+      </div>
+    </div>
+
+    <div class="ad-menu-item" data-menu="tool">
+      <button class="ad-menu-btn">工具(T)</button>
+      <div class="ad-dropdown">
+        <button class="ad-dd-item" data-tool-pick="wake"><span class="dd-l"><i data-ico="sparkles"></i>唤醒细纹刷</span><span class="dd-k">1</span></button>
+        <button class="ad-dd-item" data-tool-pick="snap"><span class="dd-l"><i data-ico="magnet"></i>磁吸崩落刷</span><span class="dd-k">2</span></button>
+        <button class="ad-dd-item" data-tool-pick="island"><span class="dd-l"><i data-ico="shield"></i>护岛刷（闭合蓝环）</span><span class="dd-k">3</span></button>
+        <button class="ad-dd-item" data-tool-pick="erase"><span class="dd-l"><i data-ico="eraser"></i>局部橡皮擦</span><span class="dd-k">4</span></button>
+        <button class="ad-dd-item" data-tool-pick="pen"><span class="dd-l"><i data-ico="pencil"></i>像素硬笔</span><span class="dd-k">5</span></button>
+        <button class="ad-dd-item" data-tool-pick="delblob"><span class="dd-l"><i data-ico="crosshair"></i>单击删除碎块</span><span class="dd-k">6</span></button>
+        <button class="ad-dd-item" data-tool-pick="poly"><span class="dd-l"><i data-ico="pen-tool"></i>钢笔折线（多边形/直线）</span><span class="dd-k">7</span></button>
+        <button class="ad-dd-item" data-tool-pick="cvbox"><span class="dd-l"><i data-ico="box-select"></i>传统 CV 框选后处理（4版本）</span><span class="dd-k">8 / B</span></button>
+        <div class="ad-dd-sep"></div>
+        <button class="ad-dd-item" data-tool-pick="hand"><span class="dd-l"><i data-ico="hand"></i>抓手平移工具</span><span class="dd-k">H</span></button>
+        <button class="ad-dd-item" data-tool-pick="zoom"><span class="dd-l"><i data-ico="zoom-in"></i>缩放工具</span><span class="dd-k">Z</span></button>
+      </div>
+    </div>
+
+    <div class="ad-menu-item" data-menu="view">
+      <button class="ad-menu-btn">视图(V)</button>
+      <div class="ad-dropdown">
+        <button class="ad-dd-item" data-act="zoom-fit"><span class="dd-l"><i data-ico="maximize-2"></i>适合画布大小</span><span class="dd-k">0</span></button>
+        <button class="ad-dd-item" data-act="zoom-100"><span class="dd-l"><i data-ico="zoom-in"></i>100% 实际像素 (1:1)</span><span class="dd-k">Ctrl+1</span></button>
+        <button class="ad-dd-item" data-act="toggle-sync-view"><span class="dd-l"><i data-ico="lock"></i>同步多标签页视图 (同尺寸对比)</span><span class="dd-k">Alt+S</span></button>
+        <button class="ad-dd-item" data-act="toggle-rulers"><span class="dd-l"><i data-ico="ruler"></i>显示 / 隐藏标尺</span><span class="dd-k">Ctrl+R</span></button>
+        <button class="ad-dd-item" data-act="toggle-ov"><span class="dd-l"><i data-ico="eye"></i>显示 / 隐藏标注层</span><span class="dd-k">Q / Tab</span></button>
+        <div class="ad-dd-sep"></div>
+        <button class="ad-dd-item" data-act="prev-tab"><span class="dd-l"><i data-ico="chevrons-left"></i>切换到上一标签页</span><span class="dd-k">Alt+[</span></button>
+        <button class="ad-dd-item" data-act="next-tab"><span class="dd-l"><i data-ico="chevrons-right"></i>切换到下一标签页</span><span class="dd-k">Alt+]</span></button>
+        <div class="ad-dd-sep"></div>
+        <button class="ad-dd-item" data-roi="5"><span class="dd-l"><i data-ico="compass"></i>定位：右端蓝色岛屿区</span><span class="dd-k"></span></button>
+        <button class="ad-dd-item" data-roi="6"><span class="dd-l"><i data-ico="compass"></i>定位：左下发丝裂纹区</span><span class="dd-k"></span></button>
+        <button class="ad-dd-item" data-roi="grass"><span class="dd-l"><i data-ico="sprout"></i>定位：左下干草区</span><span class="dd-k"></span></button>
+      </div>
+    </div>
+
+    <div class="ad-menu-item" data-menu="window">
+      <button class="ad-menu-btn">窗口(W)</button>
+      <div class="ad-dropdown">
+        <button class="ad-dd-item" data-act="toggle-right-dock"><span class="dd-l"><i data-ico="panel-right"></i>展开 / 折叠右侧停靠栏</span><span class="dd-k">F9</span></button>
+        <button class="ad-dd-item" data-act="toggle-tools-slim"><span class="dd-l"><i data-ico="chevrons-left"></i>切换左侧单列 / 双列工具箱</span><span class="dd-k"></span></button>
+        <button class="ad-dd-item" data-act="open-options"><span class="dd-l"><i data-ico="settings-2"></i>工具与画布选项弹窗...</span><span class="dd-k"></span></button>
+      </div>
+    </div>
+
+    <div class="ad-menu-item" data-menu="help">
+      <button class="ad-menu-btn">帮助(H)</button>
+      <div class="ad-dropdown">
+        <button class="ad-dd-item" data-act="open-options"><span class="dd-l"><i data-ico="settings-2"></i>快捷键与参数说明...</span><span class="dd-k">F1</span></button>
+      </div>
+    </div>
+
+    <div class="ad-spacer"></div>
+    <div class="ad-menubar-right">
+      <button class="ad-pill-btn" id="btnOpenFolderTop" title="选择文件夹一键按编号配对导入全部工程（自动合并 .project.png + _prob.npy）"><i data-ico="folder-open" data-size="13"></i>打开文件夹</button>
+      <button class="ad-pill-btn" id="btnSyncView" title="开启后缩放/平移同步到所有同尺寸标签页，配合 Alt+1..9 秒切对比多模型精修结果 (Alt+S)"><i data-ico="lock" data-size="12"></i>同步视图</button>
+      <button class="ad-pill-btn cobalt" id="btnExportXcf" title="导出当前标签页 GIMP 双图层 .xcf（Ctrl+Shift+X）"><i data-ico="layers" data-size="13"></i>导出 XCF</button>
+      <button class="ad-pill-btn" id="btnExportVis" title="保存当前标签页无损 crPj 工程 PNG（Ctrl+S）"><i data-ico="save" data-size="13"></i>工程 PNG</button>
+      <button class="ad-pill-btn" id="btnBatchExportVis" title="一键批量导出全部已打开标签页的无损 .project.png（支持目录直写）"><i data-ico="save" data-size="13"></i>批量工程</button>
+      <button class="ad-pill-btn active-sync" id="btnExportReportTop" title="自定义勾选并一键导出完整汇报文件夹（可选 XCF / 预览PNG / Mask / LabelMe JSON / 原图 / 总览拼图 / 汇报统计表，Ctrl+Shift+E）"><i data-ico="folder-open" data-size="13"></i>导出汇报包</button>
+      <button class="ad-pill-btn" id="btnExportMask" title="导出无损二值 Mask PNG"><i data-ico="contrast" data-size="13"></i>Mask</button>
+      <button class="ad-pill-btn" id="btnExportJson" title="导出抽稀 LabelMe JSON"><i data-ico="file-json" data-size="13"></i>LabelMe</button>
+      <button class="ad-pill-btn" id="btnToggleRightTop" title="展开/收起右侧面板 (F9)"><i data-ico="panel-right" data-size="13"></i></button>
+    </div>
+
+    <input type="file" id="fileImg" accept="image/*,.npy,.json" multiple />
+    <input type="file" id="fileFolder" webkitdirectory directory multiple />
+    <input type="file" id="fileVisProj" accept="image/png,image/*" multiple />
+    <input type="file" id="fileMask" accept="image/png,.json,application/json,image/*" />
+    <input type="file" id="fileProb" accept=".npy,image/png" />
+  </header>
+
+  <!-- 2. Dynamic Contextual Control / Options Bar (Adobe Control Strip) -->
+  <div class="ad-optbar" id="adOptbar">
+    <div class="ad-opt-tooltag" id="optToolTag"><i data-ico="sparkles" data-size="13"></i><span id="optToolName">唤醒细纹</span></div>
+    <div class="ad-opt-sep"></div>
+
+    <!-- Brush Radius Controls (shown for brush tools 1-5) -->
+    <div class="ad-opt-group" id="optBrushGroup">
+      <span class="ad-opt-label">大小:</span>
+      <input class="ad-range" type="range" id="slRadiusOpt" min="1" max="120" value="26" />
+      <input class="ad-num" type="number" id="numRadiusOpt" min="1" max="120" value="26" />
+      <span class="ad-opt-label">px</span>
+    </div>
+
+    <!-- Wake Sensitivity (shown for tool 1) -->
+    <div class="ad-opt-group" id="optWakeGroup">
+      <div class="ad-opt-sep"></div>
+      <span class="ad-opt-label">细纹阈值:</span>
+      <input class="ad-range" type="range" id="slWakeOpt" min="5" max="42" value="15" />
+      <span class="ad-num" id="valWakeOpt" style="width:32px;">15</span>
+    </div>
+
+    <!-- Snap Contrast (shown for tool 2) -->
+    <div class="ad-opt-group" id="optSnapGroup" style="display:none;">
+      <div class="ad-opt-sep"></div>
+      <span class="ad-opt-label">磁吸系数:</span>
+      <input class="ad-range" type="range" id="slSnapOpt" min="1.0" max="3.5" step="0.1" value="1.8" />
+      <span class="ad-num" id="valSnapOpt" style="width:36px;">1.8</span>
+    </div>
+
+    <!-- Pen Polyline Controls (shown for tool 7) -->
+    <div class="ad-opt-group" id="optPolyGroup" style="display:none;">
+      <span class="ad-opt-label">动作:</span>
+      <div class="ad-seg" id="segPolyMode">
+        <button class="active" data-pm="fill">填裂纹</button>
+        <button data-pm="cut">挖蓝岛</button>
+        <button data-pm="stroke">画细线</button>
+      </div>
+      <div class="ad-opt-group" id="rowPolyWidth" style="display:none;">
+        <span class="ad-opt-label">线宽:</span>
+        <input class="ad-range" style="width:60px;" type="range" id="slPolyWidth" min="1" max="16" value="2" />
+        <span class="ad-num" id="valPolyWidth" style="width:36px;">2px</span>
+      </div>
+      <button class="ad-flat-btn cobalt" id="btnPolyCommit"><i data-ico="check" data-size="12"></i>确认 (Enter)</button>
+      <button class="ad-flat-btn" id="btnPolyBack" title="退回上一点 (Backspace / 短按右键)"><i data-ico="delete" data-size="12"></i>退点</button>
+      <button class="ad-flat-btn" id="btnPolyCancel" title="取消当前折线 (Esc)"><i data-ico="x" data-size="12"></i></button>
+    </div>
+
+    <!-- Click-Delete Controls (shown for tool 6) -->
+    <div class="ad-opt-group" id="optDelGroup" style="display:none;">
+      <span class="ad-opt-label">单击删连通碎块 · Shift+单击填蓝岛孔</span>
+      <button class="ad-flat-btn" id="btnCleanNoiseOpt"><i data-ico="sparkles" data-size="12"></i>一键清噪</button>
+    </div>
+
+    <!-- Traditional CV ROI & Full-Image Controls (shown for tool 8 / cvbox) -->
+    <div class="ad-opt-group" id="optCvGroup" style="display:none;">
+      <span class="ad-opt-label">算法:</span>
+      <select class="ad-select" id="selCvAlgoOpt" title="切换传统 CV 后处理算法版本">
+        <option value="v4_hybrid_lock" selected>V4 全能锁边 (推荐)</option>
+        <option value="v2_graphcut">V2 宽带图割</option>
+        <option value="v3_activefront">V3 陡坎演化</option>
+        <option value="v1_hysteresis">V1 滞后生长</option>
+      </select>
+      <div class="ad-opt-sep"></div>
+      <span class="ad-opt-label">外扩:</span>
+      <input class="ad-range" style="width:54px;" type="range" id="slCvExpandOpt" min="0" max="42" value="2" />
+      <span class="ad-num" id="valCvExpandOpt" style="width:36px;">2px</span>
+      <span class="ad-opt-label">白边:</span>
+      <input class="ad-range" style="width:50px;" type="range" id="slCvWhiteOpt" min="4" max="60" value="34" />
+      <span class="ad-num" id="valCvWhiteOpt" style="width:30px;">34</span>
+      <span class="ad-opt-label">浅剥落:</span>
+      <input class="ad-range" style="width:50px;" type="range" id="slCvSpallOpt" min="0" max="2.5" step="0.05" value="0" />
+      <span class="ad-num" id="valCvSpallOpt" style="width:34px;">0.00</span>
+      <div class="ad-opt-sep"></div>
+      <button class="ad-flat-btn cobalt" id="btnCvCommitOpt" title="确认应用当前选区精修结果 (Enter)"><i data-ico="check" data-size="12"></i>应用选区</button>
+      <button class="ad-flat-btn" id="btnCvCancelOpt" title="取消并还原当前选区 (Esc)"><i data-ico="x" data-size="12"></i>还原</button>
+      <button class="ad-flat-btn emerald" id="btnCvFullOpt" title="对当前整张图的裂纹走廊一键运行当前算法与参数"><i data-ico="wand" data-size="12"></i>全图精修</button>
+    </div>
+
+    <!-- Hand / Zoom Controls -->
+    <div class="ad-opt-group" id="optNavToolGroup" style="display:none;">
+      <button class="ad-flat-btn" id="btnFitOpt"><i data-ico="maximize-2" data-size="12"></i>适合屏幕 (0)</button>
+      <button class="ad-flat-btn" id="btnZoom100Opt">100% 实际像素</button>
+    </div>
+
+    <div class="ad-opt-sep"></div>
+    <div class="ad-opt-group">
+      <span class="ad-opt-label">轮廓:</span>
+      <div class="ad-seg" id="segLineWidth">
+        <button class="active" data-lw="1">1px</button>
+        <button data-lw="2">2px</button>
+      </div>
+    </div>
+
+    <div class="ad-spacer"></div>
+    <button class="ad-flat-btn" id="btnUndo" disabled title="撤销当前标签页修改 (Ctrl+Z)"><i data-ico="undo-2" data-size="13"></i></button>
+    <button class="ad-flat-btn" id="btnRedo" disabled title="重做当前标签页修改 (Ctrl+Y)"><i data-ico="redo-2" data-size="13"></i></button>
+    <div class="ad-opt-sep"></div>
+    <button class="ad-flat-btn" id="btnOpenModalOpt" title="打开工具与画布选项弹窗（或双击左侧工具图标）"><i data-ico="settings-2" data-size="12"></i>选项...</button>
+  </div>
+
+  <!-- 2.5 Adobe PS-Style Multi-Document Tab Bar (Directly below #adOptbar) -->
+  <div class="ad-doctabs" id="docTabBar">
+    <div class="ad-doctabs-scroll" id="docTabsScroll"></div>
+    <div class="ad-doctabs-actions">
+      <button class="ad-doctab-add" id="btnTabAddFiles" title="打开原图或无损工程图（支持多选自动配对，Ctrl+O）">+ 打开</button>
+      <button class="ad-doctab-add" id="btnTabAddFolder" title="选择文件夹一键按编号配对导入全部工程（Ctrl+Shift+O）"><i data-ico="folder-open" data-size="11"></i>文件夹</button>
+      <span class="ad-doctab-meta" id="docTabSummary">0 个工程</span>
+    </div>
+  </div>
+
+  <!-- 3. Middle Workstation Body -->
+  <div class="ad-body">
+    <!-- Left Adobe Double-Column Tools Dock -->
+    <aside class="ad-tools-dock" id="adToolsDock">
+      <div class="ad-dock-grip">
+        <button class="ad-grip-btn" id="btnToggleToolsSlim" title="切换单列 / 双列工具箱"><i data-ico="chevrons-left" data-size="12"></i></button>
+      </div>
+
+      <div class="ad-tools-grid">
+        <button class="ad-tool-btn has-opt active" data-tool="wake" title="唤醒细纹刷 (1) — 双击打开选项"><i data-ico="sparkles" data-size="15"></i></button>
+        <button class="ad-tool-btn has-opt" data-tool="snap" title="磁吸崩落刷 (2) — 双击打开选项"><i data-ico="magnet" data-size="15"></i></button>
+        <button class="ad-tool-btn has-opt" data-tool="island" title="护岛刷：闭合蓝岛 (3) — 双击打开选项"><i data-ico="shield" data-size="15"></i></button>
+        <button class="ad-tool-btn has-opt" data-tool="erase" title="局部橡皮擦 (4) — 双击打开选项"><i data-ico="eraser" data-size="15"></i></button>
+        <button class="ad-tool-btn has-opt" data-tool="pen" title="像素硬笔 (5) — 双击打开选项"><i data-ico="pencil" data-size="15"></i></button>
+        <button class="ad-tool-btn" data-tool="delblob" title="单击删除连通碎块 (6)"><i data-ico="crosshair" data-size="15"></i></button>
+        <button class="ad-tool-btn has-opt" data-tool="poly" title="钢笔折线：填裂纹/挖蓝岛/画细线 (7) — 双击打开选项"><i data-ico="pen-tool" data-size="15"></i></button>
+        <button class="ad-tool-btn has-opt" data-tool="cvbox" title="传统 CV 框选后处理 (8 / B)：拖框选定区域或全图运行 4 版本 CV 算法"><i data-ico="box-select" data-size="15"></i></button>
+        <button class="ad-tool-btn" data-tool="hand" title="抓手平移工具 (H / 按住空格)"><i data-ico="hand" data-size="15"></i></button>
+        <button class="ad-tool-btn" data-tool="zoom" title="缩放工具 (Z：点击放大，Alt+点击缩小)"><i data-ico="zoom-in" data-size="15"></i></button>
+      </div>
+
+      <div class="ad-tools-sep"></div>
+
+      <!-- Iconic Adobe Overlapping Red/Blue Swatch -->
+      <div class="ad-swatch-box" title="前景色: 红色裂纹外框 (crack_outer) / 背景色: 蓝色混凝土岛屿 (concrete_island) — 按 X 切换裂纹/挖岛动作">
+        <div class="ad-sw ad-sw-fg" id="swRed" title="切换到裂纹绘制模式"></div>
+        <div class="ad-sw ad-sw-bg" id="swBlue" title="切换到蓝岛/擦除模式"></div>
+        <button class="ad-sw-swap" id="btnSwapMode" title="交换裂纹/挖岛动作 (X)"><i data-ico="arrow-left-right" data-size="10"></i></button>
+      </div>
+
+      <div class="ad-dock-mini-row">
+        <button class="ad-tool-btn" id="btnQuickEye" title="显示 / 隐藏标注层 (Q 或按住 Tab 对比原图)"><i data-ico="eye" data-size="14"></i></button>
+        <button class="ad-tool-btn" id="btnQuickRuler" title="显示 / 隐藏像素标尺 (Ctrl+R)"><i data-ico="ruler" data-size="14"></i></button>
+      </div>
+    </aside>
+
+    <!-- 4. Center Rulers + 4K Canvas + Status Bar -->
+    <main class="ad-center">
+      <div class="ad-canvas-frame" id="canvasFrame">
+        <div class="ad-ruler-corner"></div>
+        <canvas class="ad-ruler-top" id="rulerTop"></canvas>
+        <canvas class="ad-ruler-left" id="rulerLeft"></canvas>
+
+        <div class="viewport-wrap" id="viewportWrap">
+          <canvas id="viewCanvas"></canvas>
+          <div class="toast" id="toast">已保存</div>
+          <div class="loading-mask" id="loadingMask">
+            <i data-ico="loader" data-size="28" class="spin"></i>
+            <div id="loadingText">正在无损载入 4032×3024 原图与 AI 标注...</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="ad-statusbar">
+        <span class="ad-status-pill" id="hudZoom">100%</span>
+        <span id="hudBrush">画笔: 26 px</span>
+        <span id="hudPos">X: 0  Y: 0</span>
+        <span id="hudVal">灰度: --</span>
+        <span class="ad-status-hint" id="hudHint">左键涂抹 · Ctrl+滚轮调笔刷 · Alt+1..9切标签页 · Tab对比原图</span>
+        <div class="ad-spacer"></div>
+        <span>文档: <b id="stRes">--</b></span>
+        <span>红边: <span class="ad-status-r" id="stRed">0</span></span>
+        <span>蓝岛: <span class="ad-status-b" id="stBlue">0</span></span>
+        <span>裂纹: <b id="stPx">0</b></span>
+      </footer>
+    </main>
+
+    <!-- 5. Right Collapsible Adobe Dock Panels -->
+    <aside class="ad-right-dock" id="adRightDock">
+      <div class="ad-panel-rail">
+        <button class="ad-tool-btn" id="btnExpandRight" title="展开右侧面板 (F9)"><i data-ico="chevrons-left" data-size="14"></i></button>
+        <div class="ad-tools-sep"></div>
+        <button class="ad-tool-btn" data-open-panel="panelNav" title="导航器"><i data-ico="compass" data-size="14"></i></button>
+        <button class="ad-tool-btn" data-open-panel="panelCv" title="传统 CV 后处理算法 (4版本)"><i data-ico="wand" data-size="14"></i></button>
+        <button class="ad-tool-btn" data-open-panel="panelProps" title="属性"><i data-ico="sliders" data-size="14"></i></button>
+        <button class="ad-tool-btn" data-open-panel="panelLayers" title="图层与批量导出"><i data-ico="layers" data-size="14"></i></button>
+        <button class="ad-tool-btn" data-open-panel="panelHist" title="历史记录"><i data-ico="history" data-size="14"></i></button>
+      </div>
+
+      <div class="ad-panel-full">
+        <!-- Panel 1: Navigator Mini-Map & 1:1 ROI Bookmarks -->
+        <section class="ad-panel" id="panelNav">
+          <div class="ad-panel-hdr">
+            <span class="ad-panel-tab"><i data-ico="compass" data-size="12"></i>导航器</span>
+            <button class="ad-grip-btn" id="btnCollapseRight" title="收起右侧停靠栏 (F9)"><i data-ico="chevrons-right" data-size="12"></i></button>
+          </div>
+          <div class="ad-panel-body">
+            <div class="ad-nav-box" id="navBox" title="点击或拖动红框可快速定位全图任意位置">
+              <canvas id="navCanvas" width="224" height="168"></canvas>
+            </div>
+            <div class="ad-roi-grid">
+              <button class="roi-btn" data-roi="fit"><i data-ico="maximize-2" data-size="11"></i>全图 (0)</button>
+              <button class="roi-btn" data-roi="1"><span class="roi-idx">1</span>左端崖壁</button>
+              <button class="roi-btn" data-roi="2"><span class="roi-idx">2</span>亮白斜面</button>
+              <button class="roi-btn" data-roi="3"><span class="roi-idx">3</span>中段气孔</button>
+              <button class="roi-btn" data-roi="4"><span class="roi-idx">4</span>中右贴边</button>
+              <button class="roi-btn" data-roi="5"><span class="roi-idx">5</span>右端蓝岛</button>
+              <button class="roi-btn" data-roi="6"><span class="roi-idx">6</span>左下发丝</button>
+              <button class="roi-btn" data-roi="grass"><i data-ico="sprout" data-size="11"></i>左下干草</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 1.5: Traditional CV Post-Processing Lab (4 Versions, ROI + Full Image) -->
+        <section class="ad-panel" id="panelCv">
+          <div class="ad-panel-hdr">
+            <span class="ad-panel-tab"><i data-ico="wand" data-size="12"></i>CV 后处理 (4版本)</span>
+          </div>
+          <div class="ad-panel-body" style="gap:6px;">
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>算法版本（支持同选区盲比）</span></div>
+              <select class="ad-select" id="selCvAlgo" style="width:100%;">
+                <option value="v4_hybrid_lock" selected>V4 · 全能混合 (宽带图割+1px白边锁)</option>
+                <option value="v2_graphcut">V2 · 宽带多线索 s-t 图割</option>
+                <option value="v3_activefront">V3 · 梯度停驻波前演化</option>
+                <option value="v1_hysteresis">V1 · 双极性滞后生长 (黑+白)</option>
+              </select>
+            </div>
+            <div class="ad-cv-desc" id="cvAlgoDesc">综合推荐：先宽带图割吃进白边与浅剥落，再执行 1px 零漏白边硬锁。</div>
+
+            <div class="ad-cv-presets" id="cvPresetRow">
+              <button class="ad-cv-preset-btn" data-cv-preset="white_exact">精准包白边</button>
+              <button class="ad-cv-preset-btn" data-cv-preset="subtle_spall">深挖浅剥落</button>
+              <button class="ad-cv-preset-btn" data-cv-preset="clean_bay">保守削灰湾</button>
+              <button class="ad-cv-preset-btn" data-cv-preset="island_guard">宽坑挖蓝岛</button>
+            </div>
+
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>最大外扩带宽</span><span id="valCvExpand">2 px</span></div>
+              <input type="range" id="slCvExpand" min="0" max="42" step="1" value="2" />
+            </div>
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>内缩修灰带宽</span><span id="valCvShrink">12 px</span></div>
+              <input type="range" id="slCvShrink" min="0" max="24" step="1" value="12" />
+            </div>
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>白边阈值 (+Δ灰, 越小越敏)</span><span id="valCvWhite">34</span></div>
+              <input type="range" id="slCvWhite" min="4" max="60" step="1" value="34" />
+            </div>
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>黑缝阈值 (-Δ灰, 越小越敏)</span><span id="valCvDark">45</span></div>
+              <input type="range" id="slCvDark" min="6" max="80" step="1" value="45" />
+            </div>
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>浅剥落粗糙度灵敏度</span><span id="valCvSpall">0.00</span></div>
+              <input type="range" id="slCvSpall" min="0" max="2.5" step="0.05" value="0" />
+            </div>
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>边界平滑与防瘤正则</span><span id="valCvSmooth">2.95</span></div>
+              <input type="range" id="slCvSmooth" min="0.2" max="5.0" step="0.05" value="2.95" />
+            </div>
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>V5 概率图引导权重</span><span id="valCvProb">0.15</span></div>
+              <input type="range" id="slCvProb" min="0" max="2.0" step="0.05" value="0.15" />
+            </div>
+
+            <div class="ad-cv-checks">
+              <label><input type="checkbox" id="chkCvChalk" checked /><span>抑制白粉笔 / 直线划痕误吸</span></label>
+              <label><input type="checkbox" id="chkCvIsland" /><span>宽坑内部自动挖出蓝岛 (#0000FF)</span></label>
+              <label><input type="checkbox" id="chkCvLive" checked /><span>框选后改算法/滑块实时预览</span></label>
+            </div>
+
+            <div class="ad-cv-status" id="cvRoiStatus">未框选 · 按 8 拖拽局部选区，或点下方全图精修</div>
+
+            <div style="display:flex; gap:4px;">
+              <button class="ad-flat-btn amber" id="btnCvSelectBox" style="flex:1; justify-content:center;" title="切换到框选工具 (8 / B) 在画布上拉框"><i data-ico="box-select" data-size="12"></i>框选区域 (8)</button>
+              <button class="ad-flat-btn" id="btnCvPreview" style="flex:1; justify-content:center;" title="按当前参数重新计算选区预览"><i data-ico="zap" data-size="12"></i>重算选区</button>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button class="ad-flat-btn cobalt" id="btnCvCommit" style="flex:1; justify-content:center;" disabled title="确认应用当前选区精修结果并记入撤销栈 (Enter)"><i data-ico="check" data-size="12"></i>应用选区</button>
+              <button class="ad-flat-btn" id="btnCvCancel" style="flex:1; justify-content:center;" disabled title="取消并还原到框选前 (Esc)"><i data-ico="x" data-size="12"></i>取消还原</button>
+            </div>
+            <button class="ad-flat-btn emerald" id="btnCvRunFull" style="width:100%; justify-content:center;" title="对整张 4K 图像的裂纹走廊一键执行当前 CV 算法与参数（支持 Ctrl+Z 整步撤销）"><i data-ico="wand" data-size="12"></i>全图裂纹走廊一键精修</button>
+          </div>
+        </section>
+
+        <!-- Panel 2: Properties -->
+        <section class="ad-panel" id="panelProps">
+          <div class="ad-panel-hdr">
+            <span class="ad-panel-tab"><i data-ico="sliders" data-size="12"></i>属性</span>
+          </div>
+          <div class="ad-panel-body">
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>画笔半径 (Ctrl+滚轮)</span><span id="valRadius">26 px</span></div>
+              <input type="range" id="slRadius" min="1" max="120" value="26" />
+            </div>
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>细纹唤醒阈值（越小越敏）</span><span id="valWake">15</span></div>
+              <input type="range" id="slWake" min="5" max="42" value="15" />
+            </div>
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>磁吸对比度系数</span><span id="valSnap">1.8</span></div>
+              <input type="range" id="slSnap" min="1.0" max="3.5" step="0.1" value="1.8" />
+            </div>
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>清噪最小面积</span><span id="valMinComp">240 px</span></div>
+              <input type="range" id="slMinComp" min="40" max="1200" step="20" value="240" />
+            </div>
+            <div class="ad-prop-row">
+              <div class="ad-prop-head"><span>裂纹半透明填充</span><span id="valFillAlpha">0%</span></div>
+              <input type="range" id="slFillAlpha" min="0" max="60" step="5" value="0" />
+            </div>
+            <div style="display:flex; gap:5px;">
+              <button class="ad-flat-btn" id="btnCleanNoise" style="flex:1; justify-content:center;"><i data-ico="sparkles" data-size="12"></i>清小噪点</button>
+              <button class="ad-flat-btn" id="btnFillHoles" style="flex:1; justify-content:center;"><i data-ico="circle-dot" data-size="12"></i>填微孔</button>
+            </div>
+            <!-- Neural Prob Card (auto shown if .npy / prob PNG loaded on active tab) -->
+            <div id="probCard" style="display:none; flex-direction:column; gap:6px; border-top:1px solid #484848; padding-top:8px;">
+              <div class="ad-prop-head" style="color:#93c5fd; font-weight:600;"><span>神经网络概率双阈值</span><span id="probBadgeInfo">已挂载</span></div>
+              <div class="ad-prop-row">
+                <div class="ad-prop-head"><span>高阈值 (Seed)</span><span id="valThHi">0.52</span></div>
+                <input type="range" id="slThHi" min="0.20" max="0.85" step="0.02" value="0.52" />
+              </div>
+              <div class="ad-prop-row">
+                <div class="ad-prop-head"><span>低阈值 (Grow)</span><span id="valThLo">0.38</span></div>
+                <input type="range" id="slThLo" min="0.10" max="0.75" step="0.02" value="0.38" />
+              </div>
+              <button class="ad-flat-btn cobalt" id="btnApplyProb" style="justify-content:center;"><i data-ico="zap" data-size="12"></i>按概率重算当前页 Mask</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 3: GIMP-Style Interactive Layers Panel + Batch Export -->
+        <section class="ad-panel" id="panelLayers">
+          <div class="ad-panel-hdr">
+            <span class="ad-panel-tab"><i data-ico="layers" data-size="12"></i>图层与批量导出</span>
+          </div>
+          <div class="ad-panel-body" style="padding:6px; gap:6px;">
+            <div class="ad-prop-row" style="margin-bottom:2px;">
+              <div class="ad-prop-head"><span>标注层不透明度</span><span id="valAnnOpacity">100%</span></div>
+              <input type="range" id="slAnnOpacity" min="0" max="100" value="100" />
+            </div>
+            <div class="ad-layer-list">
+              <div class="ad-layer-row sel" id="rowLayerAnn">
+                <button class="ad-eye-btn" id="eyeAnn" title="显示/隐藏整个标注图层 (Q)"><i data-ico="eye" data-size="12"></i></button>
+                <span class="ad-layer-dot" style="background:linear-gradient(135deg,#ff2424 50%,#2b63ff 50%);"></span>
+                <span>图层 2 · 标注 (RGBA)</span>
+                <span class="ad-layer-cnt" id="lyrAnnTag">顶层</span>
+              </div>
+              <div class="ad-layer-row" style="padding-left:18px;">
+                <button class="ad-eye-btn" id="eyeRed" title="显示/隐藏红色裂纹外框"><i data-ico="eye" data-size="12"></i></button>
+                <span class="ad-layer-dot" style="background:#ff2424;"></span>
+                <span>└ 裂纹红边外框</span>
+                <span class="ad-layer-cnt" id="lyrRedCnt">0</span>
+              </div>
+              <div class="ad-layer-row" style="padding-left:18px;">
+                <button class="ad-eye-btn" id="eyeBlue" title="显示/隐藏蓝色岛屿轮廓"><i data-ico="eye" data-size="12"></i></button>
+                <span class="ad-layer-dot" style="background:#2b63ff;"></span>
+                <span>└ 混凝土蓝岛</span>
+                <span class="ad-layer-cnt" id="lyrBlueCnt">0</span>
+              </div>
+              <div class="ad-layer-row" id="rowLayerOrig">
+                <button class="ad-eye-btn" id="eyeOrig" title="显示/隐藏原图图层（隐藏后可纯看透明标注层）"><i data-ico="eye" data-size="12"></i></button>
+                <span class="ad-layer-dot" style="background:#8a8a8a;"></span>
+                <span>图层 1 · 原图 (RGB)</span>
+                <span class="ad-layer-cnt">底层</span>
+              </div>
+            </div>
+            <div class="ad-prop-row" style="margin-top:2px;">
+              <div class="ad-prop-head"><span>原图层不透明度</span><span id="valOrigOpacity">100%</span></div>
+              <input type="range" id="slOrigOpacity" min="0" max="100" value="100" />
+            </div>
+            <button class="ad-flat-btn cobalt" id="btnExportXcfLayer" style="justify-content:center; width:100%; margin-top:2px;" title="导出当前标签页 GIMP .xcf"><i data-ico="layers" data-size="12"></i>导出当前双图层 .xcf</button>
+            <div style="display:flex; gap:5px; margin-top:2px;">
+              <button class="ad-flat-btn" id="btnBatchPngSide" style="flex:1; justify-content:center;" title="一键将全部已打开标签页导出为无损 .project.png"><i data-ico="save" data-size="11"></i>批量工程PNG</button>
+              <button class="ad-flat-btn" id="btnBatchXcfSide" style="flex:1; justify-content:center;" title="一键将全部已打开标签页导出为双图层 .xcf"><i data-ico="layers" data-size="11"></i>批量双层XCF</button>
+            </div>
+            <button class="ad-flat-btn emerald" id="btnExportReportSide" style="justify-content:center; width:100%; margin-top:3px;" title="导出完整汇报交付文件夹（含全部 XCF + 预览 PNG + Mask + LabelMe JSON + 原图 + 总览拼图 + Markdown统计）"><i data-ico="folder-open" data-size="12"></i>一键导出汇报交付文件夹</button>
+          </div>
+        </section>
+
+        <!-- Panel 4: History -->
+        <section class="ad-panel" id="panelHist">
+          <div class="ad-panel-hdr">
+            <span class="ad-panel-tab"><i data-ico="history" data-size="12"></i>历史记录 (当前标签页)</span>
+          </div>
+          <div class="ad-panel-body" style="padding:6px;">
+            <div class="ad-hist-list" id="histList">
+              <div class="ad-hist-item cur"><span>打开无损 4K 工程</span><span>初始</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- 6. Iconic Adobe CC Floating Draggable Options Dialog (Double-Click Any Tool!) -->
+<div class="ad-modal-backdrop" id="modalBackdrop"></div>
+<div class="ad-modal" id="adOptionsModal" role="dialog" aria-modal="true">
+  <div class="ad-modal-title" id="modalDragHandle">
+    <span id="modalTitleText">工具与标注选项</span>
+    <button class="ad-grip-btn" id="btnModalCloseX" title="关闭"><i data-ico="x" data-size="13"></i></button>
+  </div>
+  <div class="ad-modal-body">
+    <div class="ad-modal-grid">
+      <span class="ad-opt-label">画笔半径 (px):</span>
+      <input class="ad-num" style="width:100%;" type="number" id="dlgRadius" min="1" max="120" value="26" />
+      <span class="ad-opt-label">细纹唤醒阈值 (5~42):</span>
+      <input class="ad-num" style="width:100%;" type="number" id="dlgWake" min="5" max="42" value="15" />
+      <span class="ad-opt-label">磁吸对比度 (1.0~3.5):</span>
+      <input class="ad-num" style="width:100%;" type="number" id="dlgSnap" min="1.0" max="3.5" step="0.1" value="1.8" />
+      <span class="ad-opt-label">钢笔折线宽度 (px):</span>
+      <input class="ad-num" style="width:100%;" type="number" id="dlgPolyW" min="1" max="16" value="2" />
+      <span class="ad-opt-label">清噪最小面积 (px):</span>
+      <input class="ad-num" style="width:100%;" type="number" id="dlgMinComp" min="40" max="1200" step="20" value="240" />
+    </div>
+    <div class="ad-modal-sec">
+      <div class="ad-modal-sec-title">显示与标尺</div>
+      <label class="ad-chk-line"><input type="checkbox" id="dlgShowRulers" checked /><span>显示画布像素标尺 (Ctrl+R)</span></label>
+      <label class="ad-chk-line"><input type="checkbox" id="dlgShowRed" checked /><span>显示红色外轮廓 (crack_outer)</span></label>
+      <label class="ad-chk-line"><input type="checkbox" id="dlgShowBlue" checked /><span>显示蓝色岛屿环 (concrete_island)</span></label>
+    </div>
+    <div class="ad-modal-sec">
+      <div class="ad-modal-sec-title">多工程与快捷操作参考</div>
+      <div style="font-size:11px; color:#a8a8a8; line-height:1.58;">
+        <b>Alt+1~9</b> 秒切第 1~9 个标签页 · <b>Alt+[ / ]</b> 前后切标签页 · <b>Alt+S</b> 同步同尺寸视图<br/>
+        <b>Ctrl+O</b> 多选打开 · <b>Ctrl+Shift+O</b> 整文件夹配对导入 · <b>Ctrl+Alt+S / X</b> 批量导出全部<br/>
+        <b>1~7</b> 切换核心工具 · <b>Ctrl+滚轮</b> 或 <b>[ / ]</b> 调画笔 · <b>Tab</b> 对比原图 · <b>Ctrl+S</b> 保存当前页
+      </div>
+    </div>
+  </div>
+  <div class="ad-modal-foot">
+    <button class="ad-dlg-btn" id="btnModalCancel">取消</button>
+    <button class="ad-dlg-btn ok" id="btnModalOk">确定</button>
+  </div>
+</div>
+
+<!-- 7. Selectable Multi-Project Report / Delivery Folder Export Modal (Ctrl+Shift+E) -->
+<div class="ad-modal-backdrop" id="exportModalBackdrop"></div>
+<div class="ad-modal" id="adExportModal" role="dialog" aria-modal="true" style="width:450px;">
+  <div class="ad-modal-title">
+    <span><i data-ico="folder-open" data-size="13" style="vertical-align:-2px; margin-right:5px;"></i>导出汇报交付文件夹（自定义勾选内容）</span>
+    <button class="ad-grip-btn" id="btnExpModalCloseX" title="关闭"><i data-ico="x" data-size="13"></i></button>
+  </div>
+  <div class="ad-modal-body" style="gap:10px;">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="ad-opt-label" style="white-space:nowrap;">导出文件夹名:</span>
+      <input class="ad-text-input" id="inpExpFolderName" type="text" value="crack_report_bundle" />
+    </div>
+
+    <div class="ad-modal-sec">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <span class="ad-modal-sec-title">选择要包含的文件类型</span>
+        <div style="display:flex; gap:4px;">
+          <button class="ad-cv-preset-btn" id="btnExpPresetAll" style="padding:0 6px;">全选</button>
+          <button class="ad-cv-preset-btn" id="btnExpPresetReport" style="padding:0 6px;">汇报常用</button>
+          <button class="ad-cv-preset-btn" id="btnExpPresetTrain" style="padding:0 6px;">仅Mask+JSON</button>
+        </div>
+      </div>
+      <div class="ad-exp-grid">
+        <label class="ad-chk-line"><input type="checkbox" id="chkExpXcf" checked /><span>GIMP 双图层工程 (<code>xcf_双图层/*.xcf</code>)</span></label>
+        <label class="ad-chk-line"><input type="checkbox" id="chkExpPreview" checked /><span>1px 红蓝预览图 (<code>preview_png_工程图/*.project.png</code>)</span></label>
+        <label class="ad-chk-line"><input type="checkbox" id="chkExpMask" checked /><span>二值掩码 Mask (<code>masks_二值掩码/*_mask.png</code>)</span></label>
+        <label class="ad-chk-line"><input type="checkbox" id="chkExpJson" checked /><span>LabelMe 矢量标注 (<code>labelme_json/*_labelme.json</code>)</span></label>
+        <label class="ad-chk-line"><input type="checkbox" id="chkExpOverview" checked /><span>汇报总览拼图 (<code>00_汇报总览图.png</code>)</span></label>
+        <label class="ad-chk-line"><input type="checkbox" id="chkExpStats" checked /><span>统计说明表 (<code>00_汇报统计说明.md</code> + JSON)</span></label>
+        <label class="ad-chk-line"><input type="checkbox" id="chkExpRaw" /><span>干净无损原图 (<code>raw_原图/*_raw.png</code>)</span></label>
+      </div>
+    </div>
+
+    <div class="ad-modal-sec">
+      <div style="display:flex; align-items:center; justify-content:space-between;">
+        <span class="ad-modal-sec-title">选择要导出的已打开项目 (<span id="expProjCountTxt">0</span>)</span>
+        <div style="display:flex; gap:4px;">
+          <button class="ad-cv-preset-btn" id="btnExpDocsAll" style="padding:0 6px;">全选项目</button>
+          <button class="ad-cv-preset-btn" id="btnExpDocsCur" style="padding:0 6px;">仅当前页</button>
+        </div>
+      </div>
+      <div class="ad-exp-doclist" id="expDocList"></div>
+    </div>
+
+    <div class="ad-cv-status" id="expSummaryTxt">预计导出 0 个文件（Chrome/Edge 将弹出目录选择器直写文件夹，其它浏览器自动打包 .zip）</div>
+  </div>
+  <div class="ad-modal-foot">
+    <button class="ad-dlg-btn" id="btnExpModalCancel">取消</button>
+    <button class="ad-dlg-btn ok" id="btnExpModalConfirm">选择目录并导出</button>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="crack_icons.js"></script>
+<script src="hr_preload_bundle.js" onerror="window.__NO_PRELOAD__=true"></script>
+<script src="crack_editor_io.js"></script>
+<script src="crack_editor_cv.js"></script>
+<script src="crack_editor_chrome.js"></script>
+<script src="crack_editor_4k.js"></script>
+</body>
+</html>
